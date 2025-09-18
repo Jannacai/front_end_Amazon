@@ -1,0 +1,526 @@
+/* Modal Overlay */
+.modalOverlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+	padding: 20px;
+}
+
+/* Modal Content */
+.modalContent {
+	background: white;
+	border-radius: 12px;
+	width: 100%;
+	max-width: 1200px;
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+	position: relative;
+}
+
+/* Modal Header */
+.modalHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 24px 32px;
+	border-bottom: 1px solid #e5e7eb;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border-radius: 12px 12px 0 0;
+}
+
+.modalHeader h2 {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 600;
+}
+
+.closeButton {
+	background: rgba(255, 255, 255, 0.2);
+	border: none;
+	color: white;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	transition: all 0.3s ease;
+}
+
+.closeButton:hover {
+	background: rgba(255, 255, 255, 0.3);
+	transform: scale(1.1);
+}
+
+/* Messages */
+.error,
+.success {
+	margin: 16px 32px;
+	padding: 12px 16px;
+	border-radius: 8px;
+	font-weight: 500;
+}
+
+.error {
+	background-color: #fef2f2;
+	color: #dc2626;
+	border: 1px solid #fecaca;
+}
+
+.success {
+	background-color: #f0fdf4;
+	color: #16a34a;
+	border: 1px solid #bbf7d0;
+}
+
+/* Form Section */
+.formSection {
+	padding: 24px 32px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.formSection h3 {
+	margin: 0 0 20px 0;
+	font-size: 20px;
+	color: #374151;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.formGroup {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.formGroup label {
+	font-weight: 600;
+	color: #374151;
+	font-size: 14px;
+}
+
+.textInput {
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	font-size: 14px;
+	transition: border-color 0.3s;
+}
+
+.textInput:focus {
+	outline: none;
+	border-color: #007bff;
+	box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.inputHint {
+	font-size: 12px;
+	color: #666;
+	margin: 0;
+}
+
+.fileInput {
+	padding: 12px;
+	border: 2px dashed #d1d5db;
+	border-radius: 8px;
+	background-color: #f9fafb;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.fileInput:hover {
+	border-color: #667eea;
+	background-color: #f0f4ff;
+}
+
+.fileInput:focus {
+	outline: none;
+	border-color: #007bff;
+}
+
+.fileHint {
+	font-size: 12px;
+	color: #6b7280;
+	margin: 0;
+}
+
+.previewSection {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.previewSection label {
+	font-weight: 600;
+	color: #374151;
+	font-size: 14px;
+}
+
+.imagePreview {
+	display: flex;
+	justify-content: center;
+}
+
+.previewImage {
+	max-width: 200px;
+	max-height: 200px;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.formActions {
+	display: flex;
+	gap: 12px;
+	justify-content: flex-end;
+	margin-top: 20px;
+}
+
+.submitBtn,
+.cancelBtn {
+	padding: 12px 24px;
+	border: none;
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	font-size: 14px;
+}
+
+.submitBtn {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+}
+
+.submitBtn:hover:not(:disabled) {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.submitBtn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.cancelBtn {
+	background-color: #f3f4f6;
+	color: #374151;
+	border: 1px solid #d1d5db;
+}
+
+.cancelBtn:hover {
+	background-color: #e5e7eb;
+}
+
+/* Ads Section */
+.adsSection {
+	padding: 24px 32px;
+}
+
+.sectionHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+}
+
+.sectionHeader h3 {
+	margin: 0;
+	font-size: 20px;
+	color: #374151;
+}
+
+.addButton {
+	background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+	color: white;
+	border: none;
+	padding: 12px 24px;
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	transition: all 0.3s ease;
+}
+
+.addButton:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.addButton i {
+	font-size: 14px;
+}
+
+/* Loading and Empty States */
+.loading,
+.emptyState {
+	text-align: center;
+	padding: 40px;
+	color: #6b7280;
+}
+
+.emptyState i {
+	font-size: 48px;
+	margin-bottom: 16px;
+	opacity: 0.5;
+}
+
+.emptyState p {
+	margin: 0;
+	font-size: 16px;
+}
+
+/* Ads List */
+.adsList {
+	display: grid;
+	gap: 20px;
+}
+
+.adItem {
+	display: grid;
+	grid-template-columns: 200px 1fr auto;
+	gap: 20px;
+	padding: 20px;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background-color: #fafafa;
+	transition: all 0.3s ease;
+}
+
+.adItem:hover {
+	border-color: #667eea;
+	background-color: #f8faff;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Ad Image */
+.adImage {
+	position: relative;
+	width: 200px;
+	height: 150px;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.adImage img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.activeBadge {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+	color: white;
+	padding: 4px 8px;
+	border-radius: 12px;
+	font-size: 10px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+/* Ad Info */
+.adInfo {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	justify-content: center;
+}
+
+.adOrder {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-weight: 600;
+	color: #374151;
+}
+
+.orderControls {
+	display: flex;
+	gap: 4px;
+}
+
+.orderButton {
+	background: #f3f4f6;
+	border: 1px solid #d1d5db;
+	color: #374151;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	transition: all 0.3s ease;
+}
+
+.orderButton:hover {
+	background: #e5e7eb;
+	border-color: #9ca3af;
+}
+
+.adStatus,
+.adDate {
+	font-size: 14px;
+	color: #6b7280;
+}
+
+/* Ad Actions */
+.adActions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	justify-content: center;
+}
+
+.actionBtn {
+	padding: 8px 16px;
+	border: none;
+	border-radius: 6px;
+	font-weight: 500;
+	cursor: pointer;
+	font-size: 12px;
+	transition: all 0.3s ease;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	justify-content: center;
+}
+
+.activeBtn {
+	background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+	color: white;
+}
+
+.activeBtn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.inactiveBtn {
+	background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+	color: white;
+}
+
+.inactiveBtn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+}
+
+.editBtn {
+	background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+	color: white;
+}
+
+.editBtn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.deleteBtn {
+	background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+	color: white;
+}
+
+.deleteBtn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.actionBtn i {
+	font-size: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.modalContent {
+		margin: 10px;
+		max-height: 95vh;
+	}
+
+	.modalHeader {
+		padding: 16px 20px;
+	}
+
+	.modalHeader h2 {
+		font-size: 20px;
+	}
+
+	.formSection,
+	.adsSection {
+		padding: 16px 20px;
+	}
+
+	.adItem {
+		grid-template-columns: 1fr;
+		gap: 16px;
+		text-align: center;
+	}
+
+	.adImage {
+		width: 100%;
+		height: 200px;
+	}
+
+	.adActions {
+		flex-direction: row;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	.formActions {
+		flex-direction: column;
+	}
+
+	.sectionHeader {
+		flex-direction: column;
+		gap: 16px;
+		align-items: stretch;
+	}
+
+	.addButton {
+		justify-content: center;
+	}
+}
+
+@media (max-width: 480px) {
+	.modalOverlay {
+		padding: 10px;
+	}
+
+	.modalContent {
+		border-radius: 8px;
+	}
+
+	.modalHeader {
+		border-radius: 8px 8px 0 0;
+	}
+
+	.adActions {
+		flex-direction: column;
+	}
+
+	.actionBtn {
+		width: 100%;
+	}
+}

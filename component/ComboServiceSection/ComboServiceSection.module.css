@@ -1,0 +1,366 @@
+/* Combo Service Section Styles - Tối ưu và đơn giản */
+.comboServiceSection {
+	width: 100%;
+	background: #fafbfc;
+	margin: 20px 0;
+}
+
+/* Header đơn giản */
+.header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 6px;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.titleSection {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.titleIcon {
+	width: 45px;
+	height: 45px;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 20px;
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.title {
+	font-size: 24px;
+	font-weight: 600;
+	color: #2c3e50;
+	margin: 0;
+	letter-spacing: 0.5px;
+}
+
+/* Dots container */
+.dotsContainer {
+	display: flex;
+	justify-content: center;
+	margin-top: 10px;
+}
+
+/* Dots indicator */
+.dots {
+	display: flex;
+	gap: 8px;
+}
+
+.dot {
+	width: 12px;
+	height: 12px;
+	border: none;
+	border-radius: 50%;
+	background: #ddd;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.dot:hover {
+	background: #667eea;
+}
+
+.dot.active {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	transform: scale(1.2);
+	box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* Combo Item - Tối ưu */
+/* Carousel container với horizontal scroll - Full width */
+.carouselContainer {
+	display: flex;
+	overflow-x: auto;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	margin: 0;
+	padding: 0;
+	gap: 0;
+	-webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+.carouselContainer::-webkit-scrollbar {
+	display: none; /* Hide scrollbar on webkit browsers */
+}
+
+/* Combo Item - Full width viewport */
+.comboItem {
+	flex: 0 0 100vw;
+	scroll-snap-align: start;
+	width: 100vw;
+	background: white;
+	border-radius: 16px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+	position: relative;
+	overflow: hidden;
+	animation: slideIn 0.5s ease-in-out;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Container cho nội dung chính */
+.contentContainer {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	flex: 1;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateX(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.comboItem.active {
+	animation: slideIn 0.5s ease-in-out;
+}
+
+/* Title ở dưới combo item */
+.itemTitle {
+	padding: 15px;
+	border-radius: 0 0 16px 16px;
+	border-top: 1px solid #e9ecef;
+	text-align: center;
+	margin-top: auto;
+}
+
+.itemTitle h3 {
+	font-size: 16px;
+	font-weight: 600;
+	color: #2c3e50;
+	margin: 0;
+	letter-spacing: 0.3px;
+}
+
+/* Bên trên - Hình ảnh vuông */
+.topSection {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	width: 100%;
+	flex: 1;
+}
+
+.largeImageContainer {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 2 / 1; /* 50% height compared to width */
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+}
+
+.largeImageContainer:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.largeImage {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.3s ease;
+}
+
+.largeImage:hover {
+	transform: scale(1.03);
+}
+
+/* Combo title overlay */
+.comboTitle {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+	padding: 20px 15px 15px;
+	color: white;
+	font-size: 16px;
+	font-weight: 600;
+	text-align: center;
+	border-radius: 0 0 12px 12px;
+}
+
+/* Bên dưới - Hai hình ảnh ngang */
+.bottomSection {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	gap: 12px;
+	width: 100%;
+}
+
+/* Khối nền tối ưu */
+.backgroundBlock {
+	position: absolute;
+	top: -15px;
+	right: -15px;
+	bottom: -15px;
+	left: -15px;
+	border-radius: 20px;
+	z-index: 1;
+	opacity: 0.85;
+}
+
+/* Container cho hai hình ảnh ngang */
+.smallImagesContainer {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: row;
+	gap: 12px;
+	width: 100%;
+	height: 100%;
+}
+
+.smallImageContainer {
+	flex: 1;
+	height: 100%;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+	transition: all 0.3s ease;
+}
+
+.smallImageContainer:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.smallImage {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.3s ease;
+}
+
+.smallImage:hover {
+	transform: scale(1.05);
+}
+
+/* Responsive Design - Tối ưu với carousel */
+@media (max-width: 768px) {
+	.header {
+		flex-direction: column;
+		gap: 20px;
+		text-align: center;
+	}
+
+	.comboItem {
+		flex: 0 0 calc(100vw - 30px);
+		width: calc(100vw - 30px);
+		margin: 0 15px;
+	}
+
+	.contentContainer {
+		gap: 6px;
+	}
+
+	.title {
+		font-size: 22px;
+	}
+
+	.titleIcon {
+		width: 42px;
+		height: 42px;
+		font-size: 18px;
+	}
+
+	.dot {
+		width: 10px;
+		height: 10px;
+	}
+
+	.itemTitle {
+		padding: 12px;
+	}
+
+	.itemTitle h3 {
+		font-size: 15px;
+	}
+
+	.contentContainer {
+		gap: 16px;
+		grid-template-rows: 2fr 1fr;
+	}
+
+	.bottomSection {
+		gap: 16px;
+	}
+
+	.smallImagesContainer {
+		gap: 16px;
+	}
+}
+
+@media (max-width: 480px) {
+	.header {
+		flex-direction: column;
+		gap: 7px;
+	}
+
+	.comboItem {
+		flex: 0 0 calc(100vw - 20px);
+		width: calc(100vw - 20px);
+		margin: 0 10px;
+	}
+
+	.contentContainer {
+		gap: 5px;
+	}
+
+	.bottomSection {
+		gap: 14px;
+	}
+
+	.smallImagesContainer {
+		gap: 5px;
+	}
+
+	.title {
+		font-size: 20px;
+	}
+
+	.titleIcon {
+		width: 38px;
+		height: 38px;
+		font-size: 16px;
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+	}
+
+	.comboTitle {
+		padding: 15px 12px 12px;
+		font-size: 14px;
+	}
+
+	.itemTitle {
+		padding: 10px;
+	}
+
+	.itemTitle h3 {
+		font-size: 14px;
+	}
+}

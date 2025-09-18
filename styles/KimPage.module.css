@@ -1,0 +1,510 @@
+/* Kim Page Styles - Optimized Layout */
+.kimPage {
+	min-height: 100vh;
+	background: linear-gradient(135deg, #fff8dc 0%, #ffffff 50%, #fafafa 100%);
+	color: #1a1a1a;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		sans-serif;
+	line-height: 1.5;
+}
+
+/* Hero Section - Compact & Focused */
+.heroSection {
+	display: flex;
+	align-items: center;
+	min-height: 60vh;
+	padding: 40px 20px;
+	background: linear-gradient(135deg, #ffffff 0%, #fff8dc 100%);
+	position: relative;
+}
+
+.heroSection::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 200px;
+	height: 200px;
+	background: radial-gradient(
+		circle,
+		rgba(255, 215, 0, 0.08) 0%,
+		transparent 70%
+	);
+	border-radius: 50%;
+	z-index: 0;
+}
+
+.heroContent {
+	flex: 1;
+	max-width: 480px;
+	padding: 0 20px;
+	position: relative;
+	z-index: 1;
+}
+
+.heroTitle {
+	font-size: clamp(2.2rem, 6vw, 3.2rem);
+	font-weight: 800;
+	color: #b8860b;
+	margin-bottom: 16px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+	font-size: 1.1rem;
+	color: #d4af37;
+	margin-bottom: 20px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.heroDescription {
+	font-size: 1rem;
+	line-height: 1.6;
+	color: #666;
+	margin-bottom: 28px;
+	max-width: 400px;
+}
+
+.ctaButton {
+	background: linear-gradient(135deg, #ffd700 0%, #ffb400 100%);
+	color: #333;
+	border: none;
+	padding: 14px 28px;
+	font-size: 1rem;
+	font-weight: 600;
+	border-radius: 25px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	min-width: 160px;
+}
+
+.ctaButton:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(255, 215, 0, 0.35);
+	background: linear-gradient(135deg, #ffb400 0%, #ffd700 100%);
+}
+
+.heroImage {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0 20px;
+}
+
+.heroImage img {
+	max-width: 320px;
+	width: 100%;
+	height: auto;
+	border-radius: 16px;
+	box-shadow: 0 8px 24px rgba(255, 215, 0, 0.2);
+	transition: transform 0.3s ease;
+}
+
+.heroImage img:hover {
+	transform: translateY(-4px);
+}
+
+/* Sections - Optimized Spacing */
+.section {
+	padding: 60px 20px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.sectionTitle {
+	font-size: clamp(1.8rem, 4vw, 2.4rem);
+	font-weight: 700;
+	color: #b8860b;
+	text-align: center;
+	margin-bottom: 48px;
+	position: relative;
+	line-height: 1.2;
+}
+
+.sectionTitle::after {
+	content: '';
+	position: absolute;
+	bottom: -12px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 80px;
+	height: 3px;
+	background: linear-gradient(90deg, #ffd700, #ffb400);
+	border-radius: 2px;
+}
+
+/* Grid Layouts - Efficient Use of Space */
+.grid,
+.serviceGrid,
+.testimonialGrid {
+	display: grid;
+	gap: 24px;
+	margin-top: 32px;
+}
+
+.grid {
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.serviceGrid {
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.testimonialGrid {
+	grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* Cards - Compact & Modern Design */
+.card,
+.serviceCard,
+.testimonial {
+	background: white;
+	border-radius: 12px;
+	padding: 24px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	border: 1px solid rgba(255, 215, 0, 0.15);
+	transition: all 0.2s ease;
+	text-align: center;
+	position: relative;
+}
+
+.card:hover,
+.serviceCard:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 16px rgba(255, 215, 0, 0.15);
+	border-color: rgba(255, 215, 0, 0.3);
+}
+
+.icon {
+	font-size: 2.5rem;
+	margin-bottom: 16px;
+	display: block;
+}
+
+.card h3,
+.serviceCard h3 {
+	font-size: 1.2rem;
+	font-weight: 600;
+	color: #b8860b;
+	margin-bottom: 12px;
+	line-height: 1.3;
+}
+
+.card p,
+.serviceCard p {
+	color: #666;
+	line-height: 1.5;
+	margin-bottom: 16px;
+	font-size: 0.95rem;
+}
+
+.price {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #ffd700;
+	background: rgba(255, 215, 0, 0.08);
+	padding: 6px 12px;
+	border-radius: 16px;
+	display: inline-block;
+	margin-top: 8px;
+	border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* Color Palette - Compact Design */
+.colorPalette {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	flex-wrap: wrap;
+	margin-top: 32px;
+	padding: 20px;
+	background: rgba(255, 215, 0, 0.03);
+	border-radius: 12px;
+	border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.colorItem {
+	text-align: center;
+	flex: 0 0 auto;
+	min-width: 90px;
+}
+
+.colorBox {
+	width: 60px;
+	height: 60px;
+	border-radius: 12px;
+	margin: 0 auto 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	transition: all 0.2s ease;
+	border: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.colorBox:hover {
+	transform: scale(1.05);
+	box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25);
+	border-color: rgba(255, 215, 0, 0.4);
+}
+
+.colorItem span {
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: #b8860b;
+	display: block;
+}
+
+/* Testimonials - Streamlined */
+.quote {
+	font-size: 1rem;
+	font-style: italic;
+	color: #555;
+	margin-bottom: 16px;
+	line-height: 1.5;
+	position: relative;
+	padding-left: 20px;
+}
+
+.quote::before {
+	content: '"';
+	font-size: 2rem;
+	color: rgba(255, 215, 0, 0.3);
+	position: absolute;
+	left: 0;
+	top: -5px;
+	font-family: Georgia, serif;
+}
+
+.author {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #b8860b;
+	text-align: right;
+	margin-top: 12px;
+}
+
+.author br {
+	display: none;
+}
+
+/* Responsive Design - Mobile Optimized */
+@media (max-width: 768px) {
+	.kimPage {
+		padding: 0;
+	}
+
+	.heroSection {
+		min-height: 50vh;
+		padding: 32px 16px;
+		flex-direction: column;
+		text-align: center;
+		gap: 24px;
+	}
+
+	.heroContent {
+		padding: 0;
+		max-width: none;
+	}
+
+	.heroTitle {
+		font-size: clamp(2rem, 8vw, 2.8rem);
+		margin-bottom: 12px;
+	}
+
+	.heroSubtitle {
+		font-size: 1rem;
+		margin-bottom: 16px;
+	}
+
+	.heroDescription {
+		font-size: 0.95rem;
+		margin-bottom: 24px;
+		line-height: 1.5;
+	}
+
+	.ctaButton {
+		padding: 12px 24px;
+		font-size: 0.95rem;
+		min-width: 140px;
+	}
+
+	.heroImage {
+		padding: 0;
+	}
+
+	.heroImage img {
+		max-width: 240px;
+	}
+
+	/* Sections - Reduced spacing for mobile */
+	.section {
+		padding: 48px 16px;
+	}
+
+	.sectionTitle {
+		font-size: clamp(1.6rem, 6vw, 2rem);
+		margin-bottom: 32px;
+	}
+
+	.sectionTitle::after {
+		width: 60px;
+		height: 2px;
+		bottom: -8px;
+	}
+
+	/* Grid - Single column for better readability */
+	.grid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		margin-top: 24px;
+	}
+
+	.serviceGrid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		margin-top: 24px;
+	}
+
+	.testimonialGrid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		margin-top: 24px;
+	}
+
+	/* Cards - Optimized for mobile */
+	.card,
+	.serviceCard,
+	.testimonial {
+		padding: 20px;
+		border-radius: 10px;
+		margin-bottom: 8px;
+	}
+
+	.icon {
+		font-size: 2.2rem;
+		margin-bottom: 12px;
+	}
+
+	.card h3,
+	.serviceCard h3 {
+		font-size: 1.1rem;
+		margin-bottom: 10px;
+	}
+
+	.card p,
+	.serviceCard p {
+		font-size: 0.9rem;
+		margin-bottom: 12px;
+		line-height: 1.4;
+	}
+
+	.price {
+		font-size: 1rem;
+		padding: 5px 10px;
+		margin-top: 6px;
+	}
+
+	/* Color Palette - Mobile optimized */
+	.colorPalette {
+		padding: 16px;
+		gap: 16px;
+		margin-top: 24px;
+	}
+
+	.colorItem {
+		min-width: 70px;
+	}
+
+	.colorBox {
+		width: 50px;
+		height: 50px;
+		margin-bottom: 6px;
+	}
+
+	.colorItem span {
+		font-size: 0.8rem;
+	}
+
+	/* Testimonials - Mobile friendly */
+	.quote {
+		font-size: 0.95rem;
+		padding-left: 16px;
+		margin-bottom: 12px;
+	}
+
+	.quote::before {
+		font-size: 1.5rem;
+		top: -3px;
+	}
+
+	.author {
+		font-size: 0.85rem;
+		margin-top: 8px;
+	}
+}
+
+@media (max-width: 480px) {
+	.heroSection {
+		min-height: 45vh;
+		padding: 24px 12px;
+	}
+
+	.heroTitle {
+		font-size: clamp(1.8rem, 10vw, 2.4rem);
+		margin-bottom: 10px;
+	}
+
+	.heroSubtitle {
+		font-size: 0.95rem;
+		margin-bottom: 12px;
+	}
+
+	.heroDescription {
+		font-size: 0.9rem;
+		margin-bottom: 20px;
+	}
+
+	.ctaButton {
+		padding: 10px 20px;
+		font-size: 0.9rem;
+		min-width: 120px;
+	}
+
+	.heroImage img {
+		max-width: 200px;
+	}
+
+	.section {
+		padding: 40px 12px;
+	}
+
+	.sectionTitle {
+		font-size: clamp(1.5rem, 8vw, 1.8rem);
+		margin-bottom: 28px;
+	}
+
+	.colorPalette {
+		padding: 12px;
+		gap: 12px;
+		margin-top: 20px;
+	}
+
+	.colorItem {
+		min-width: 60px;
+	}
+
+	.colorBox {
+		width: 45px;
+		height: 45px;
+		margin-bottom: 4px;
+	}
+
+	.colorItem span {
+		font-size: 0.75rem;
+	}
+}

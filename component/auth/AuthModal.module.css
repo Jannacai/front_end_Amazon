@@ -1,0 +1,87 @@
+.modalOverlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+	padding: 1rem;
+}
+
+.modalContent {
+	background-color: white;
+	padding: 2rem;
+	border-radius: 0.5rem;
+	width: 100%;
+	max-width: 400px;
+	position: relative;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+
+.modalContentLarge {
+	max-width: 500px;
+	max-height: 95vh;
+}
+
+.closeButton {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	background: none;
+	border: none;
+	font-size: 1.5rem;
+	cursor: pointer;
+	color: #6b7280;
+	transition: color 0.2s ease;
+	z-index: 10;
+}
+
+.closeButton:hover {
+	color: #1f2937;
+}
+
+.toggleText {
+	margin-top: 1rem;
+	text-align: center;
+	font-size: 0.875rem;
+	color: #4a5568;
+}
+
+.toggleButton {
+	background: none;
+	border: none;
+	color: #3182ce;
+	cursor: pointer;
+	font-weight: 500;
+	transition: color 0.2s ease;
+}
+
+.toggleButton:hover {
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+	.modalOverlay {
+		padding: 0.5rem;
+	}
+
+	.modalContent,
+	.modalContentLarge {
+		max-width: 100%;
+		padding: 1.5rem;
+		max-height: 98vh;
+	}
+
+	.closeButton {
+		top: 0.25rem;
+		right: 0.25rem;
+		font-size: 1.25rem;
+	}
+}

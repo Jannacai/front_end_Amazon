@@ -1,0 +1,633 @@
+.container {
+	margin: 20px 0;
+}
+
+.title {
+	font-size: 18px;
+	font-weight: 700;
+	color: #1a1a1a;
+	text-align: center;
+	margin-bottom: 12px;
+	/* Giảm từ 16px xuống 12px */
+}
+
+/* Voucher Horizontal Scroll Layout */
+.voucherScroll {
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.voucherScroll::-webkit-scrollbar {
+	display: none;
+}
+
+.voucherContainer {
+	display: flex;
+	gap: 8px;
+	/* Giảm từ 12px xuống 8px */
+	min-width: max-content;
+}
+
+/* Voucher Card - Mobile Style */
+.voucherCard {
+	flex: 0 0 160px;
+	/* Giảm width từ 200px xuống 160px */
+	height: 220px;
+	/* Giảm height từ 280px xuống 220px */
+	border-radius: 12px;
+	/* Giảm border-radius */
+	overflow: hidden;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 12px;
+	/* Giảm padding từ 16px xuống 12px */
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+	/* Giảm shadow */
+	background: white;
+	cursor: pointer;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.voucherCard:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Background Pattern */
+.cardBackground {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+.patternOverlay {
+	width: 100%;
+	height: 100%;
+	background: radial-gradient(
+			circle at 20% 80%,
+			rgba(255, 255, 255, 0.1) 0%,
+			transparent 50%
+		),
+		radial-gradient(
+			circle at 80% 20%,
+			rgba(255, 255, 255, 0.1) 0%,
+			transparent 50%
+		),
+		linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+}
+
+/* Gradient Border */
+.gradientBorder {
+	position: absolute;
+	top: -1px;
+	/* Giảm từ -2px xuống -1px */
+	left: -1px;
+	right: -1px;
+	bottom: -1px;
+	border-radius: 13px;
+	/* Giảm từ 18px xuống 13px */
+	z-index: 0;
+}
+
+.voucherCard::before {
+	content: '';
+	position: absolute;
+	top: 1px;
+	/* Giảm từ 2px xuống 1px */
+	left: 1px;
+	right: 1px;
+	bottom: 1px;
+	background: white;
+	border-radius: 11px;
+	/* Giảm từ 14px xuống 11px */
+	z-index: 1;
+}
+
+/* Card Top Section */
+.cardTop {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 12px;
+	/* Giảm từ 16px xuống 12px */
+	position: relative;
+	z-index: 3;
+}
+
+.voucherCode {
+	font-size: 14px;
+	/* Giảm từ 16px xuống 14px */
+	font-weight: 800;
+	color: #2c3e50;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	/* Giảm từ 1px xuống 0.5px */
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.activeIndicator {
+	color: #00b894;
+	font-size: 14px;
+	/* Giảm từ 18px xuống 14px */
+	animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.5;
+	}
+}
+
+/* Card Content Section */
+.cardContent {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	position: relative;
+	z-index: 3;
+}
+
+.voucherTitle {
+	font-size: 14px;
+	/* Giảm từ 16px xuống 14px */
+	font-weight: 700;
+	color: #2c3e50;
+	line-height: 1.2;
+	/* Giảm line-height */
+	margin: 0 0 6px 0;
+	/* Giảm margin từ 8px xuống 6px */
+	text-align: center;
+}
+
+.voucherDescription {
+	font-size: 11px;
+	/* Giảm từ 12px xuống 11px */
+	color: #7f8c8d;
+	line-height: 1.3;
+	/* Giảm line-height */
+	margin: 0 0 12px 0;
+	/* Giảm margin từ 16px xuống 12px */
+	text-align: center;
+}
+
+/* Discount Info */
+.discountInfo {
+	text-align: center;
+	margin-bottom: 12px;
+	/* Giảm từ 16px xuống 12px */
+}
+
+.percentageDiscount,
+.fixedDiscount,
+.shippingDiscount {
+	display: inline-block;
+	padding: 6px 12px;
+	/* Giảm padding từ 8px 16px xuống 6px 12px */
+	border-radius: 16px;
+	/* Giảm từ 20px xuống 16px */
+	background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+	color: white;
+	font-weight: 800;
+	font-size: 16px;
+	/* Giảm từ 18px xuống 16px */
+	box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3);
+	/* Giảm shadow */
+}
+
+.fixedDiscount {
+	background: linear-gradient(135deg, #00b894, #00a085);
+	box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+}
+
+.shippingDiscount {
+	background: linear-gradient(135deg, #74b9ff, #0984e3);
+	box-shadow: 0 4px 15px rgba(116, 185, 255, 0.3);
+}
+
+/* Conditions */
+.conditions {
+	margin-bottom: 12px;
+	/* Giảm từ 16px xuống 12px */
+}
+
+.minOrder,
+.maxDiscount {
+	font-size: 10px;
+	/* Giảm từ 11px xuống 10px */
+	color: #7f8c8d;
+	margin-bottom: 3px;
+	/* Giảm từ 4px xuống 3px */
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	/* Giảm từ 6px xuống 4px */
+}
+
+.minOrder i,
+.maxDiscount i {
+	color: #95a5a6;
+	font-size: 9px;
+	/* Giảm từ 10px xuống 9px */
+}
+
+/* Card Bottom Section */
+.cardBottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+	z-index: 3;
+}
+
+.expiryInfo {
+	font-size: 9px;
+	/* Giảm từ 10px xuống 9px */
+	color: #e74c3c;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	/* Giảm từ 4px xuống 3px */
+}
+
+.expiryInfo i {
+	font-size: 8px;
+	/* Giảm từ 9px xuống 8px */
+}
+
+.copyButton {
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	color: white;
+	border: none;
+	width: 28px;
+	/* Giảm từ 32px xuống 28px */
+	height: 28px;
+	/* Giảm từ 32px xuống 28px */
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+	box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+	/* Giảm shadow */
+}
+
+.copyButton:hover {
+	transform: scale(1.1);
+}
+
+.copyButton i {
+	font-size: 11px;
+	/* Giảm từ 12px xuống 11px */
+}
+
+/* Visual Elements */
+.visualElements {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 3;
+}
+
+.percentageIcon,
+.moneyIcon,
+.truckIcon {
+	position: absolute;
+	font-size: 20px;
+	/* Giảm từ 24px xuống 20px */
+	opacity: 0.1;
+	color: #2c3e50;
+}
+
+.percentageIcon {
+	top: 20%;
+	right: 20%;
+}
+
+.moneyIcon {
+	bottom: 30%;
+	left: 20%;
+}
+
+.truckIcon {
+	top: 30%;
+	left: 20%;
+}
+
+/* Skeleton Loading Styles */
+.voucherCardSkeleton {
+	flex: 0 0 160px;
+	/* Giảm từ 200px xuống 160px */
+	height: 220px;
+	/* Giảm từ 280px xuống 220px */
+	background: #f8f9fa;
+	border-radius: 12px;
+	/* Giảm từ 16px xuống 12px */
+	overflow: hidden;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	/* Giảm shadow */
+	position: relative;
+}
+
+.voucherCardSkeleton::before {
+	content: '';
+	position: absolute;
+	top: -1px;
+	/* Giảm từ -2px xuống -1px */
+	left: -1px;
+	right: -1px;
+	bottom: -1px;
+	border-radius: 13px;
+	/* Giảm từ 18px xuống 13px */
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	z-index: 0;
+}
+
+.skeletonContent {
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+	background-size: 200% 100%;
+	animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Error message styles */
+.errorMessage {
+	text-align: center;
+	margin: 20px 0;
+	padding: 15px;
+	background-color: #fff3cd;
+	border: 1px solid #ffeaa7;
+	border-radius: 8px;
+	color: #856404;
+}
+
+.errorMessage p {
+	margin: 0 0 10px 0;
+	font-size: 14px;
+}
+
+.retryButton {
+	background-color: #007bff;
+	color: white;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background-color 0.3s;
+}
+
+.retryButton:hover {
+	background-color: #0056b3;
+}
+
+.retryButton:active {
+	background-color: #004085;
+}
+
+/* Responsive cho tablet */
+@media (min-width: 768px) {
+	.container {
+		padding: 30px 24px;
+	}
+
+	.title {
+		font-size: 24px;
+	}
+
+	.voucherCard {
+		flex: 0 0 240px;
+		/* Giảm từ 280px xuống 240px */
+		height: 280px;
+		/* Giảm từ 320px xuống 280px */
+		padding: 18px;
+		/* Giảm từ 20px xuống 18px */
+	}
+
+	.voucherTitle {
+		font-size: 16px;
+		/* Giảm từ 18px xuống 16px */
+	}
+
+	.percentageDiscount,
+	.fixedDiscount,
+	.shippingDiscount {
+		font-size: 18px;
+		/* Giảm từ 20px xuống 18px */
+		padding: 8px 16px;
+		/* Giảm padding */
+	}
+}
+
+/* Responsive cho desktop */
+@media (min-width: 1024px) {
+	.container {
+		padding: 40px 32px;
+	}
+
+	.title {
+		font-size: 28px;
+	}
+
+	.voucherCard {
+		flex: 0 0 280px;
+		/* Giảm từ 320px xuống 280px */
+		height: 320px;
+		/* Giảm từ 360px xuống 320px */
+		padding: 22px;
+		/* Giảm từ 24px xuống 22px */
+	}
+
+	.voucherTitle {
+		font-size: 18px;
+		/* Giảm từ 20px xuống 18px */
+	}
+
+	.percentageDiscount,
+	.fixedDiscount,
+	.shippingDiscount {
+		font-size: 20px;
+		/* Giảm từ 22px xuống 20px */
+		padding: 10px 20px;
+		/* Giảm padding */
+	}
+}
+
+/* Custom scroll indicator */
+.voucherContainer::after {
+	content: '';
+	flex: 0 0 16px;
+}
+
+/* Collect Button */
+.collectButton {
+	background: linear-gradient(135deg, #00b894, #00a085);
+	color: white;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	box-shadow: 0 2px 8px rgba(0, 184, 148, 0.3);
+}
+
+.collectButton:hover {
+	background: linear-gradient(135deg, #00a085, #008f7a);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 184, 148, 0.4);
+}
+
+.collectButton:disabled {
+	background: #ccc;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+.collectButton i {
+	font-size: 14px;
+}
+
+/* Login Notice */
+.loginNotice {
+	background: linear-gradient(135deg, #ff7675, #fd79a8);
+	color: white;
+	padding: 12px 20px;
+	border-radius: 25px;
+	text-align: center;
+	margin-bottom: 20px;
+	box-shadow: 0 4px 15px rgba(255, 118, 117, 0.3);
+	animation: pulse 2s infinite;
+}
+
+.loginNotice p {
+	margin: 0;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.02);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.collectButton {
+		padding: 6px 12px;
+		font-size: 11px;
+	}
+
+	.loginNotice {
+		padding: 10px 16px;
+		font-size: 13px;
+	}
+}
+
+/* Collected Status */
+.collectedStatus {
+	background: linear-gradient(135deg, #00b894, #00a085);
+	color: white;
+	padding: 8px 16px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	box-shadow: 0 2px 8px rgba(0, 184, 148, 0.3);
+	cursor: default;
+}
+
+.collectedStatus i {
+	font-size: 14px;
+	color: #fff;
+}
+
+/* Recently Collected Status */
+.recentlyCollected {
+	background: linear-gradient(135deg, #fdcb6e, #f39c12);
+	color: white;
+	animation: recentlyCollectedPulse 1.5s ease-in-out infinite;
+	transform: scale(1.05);
+}
+
+@keyframes recentlyCollectedPulse {
+	0% {
+		transform: scale(1.05);
+		box-shadow: 0 2px 8px rgba(253, 203, 110, 0.3);
+	}
+	50% {
+		transform: scale(1.1);
+		box-shadow: 0 4px 16px rgba(253, 203, 110, 0.6);
+	}
+	100% {
+		transform: scale(1.05);
+		box-shadow: 0 2px 8px rgba(253, 203, 110, 0.3);
+	}
+}
+
+/* Login Required */
+.loginRequired {
+	background: linear-gradient(135deg, #ff7675, #fd79a8);
+	color: white;
+	padding: 8px 16px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	box-shadow: 0 2px 8px rgba(255, 118, 117, 0.3);
+	cursor: default;
+}
+
+.loginRequired i {
+	font-size: 14px;
+	color: #fff;
+}

@@ -1,0 +1,491 @@
+/* Container chính */
+.sliderContainer {
+	width: 100%;
+	margin-top: 0;
+	/* Loại bỏ khoảng trống với header */
+	position: relative;
+}
+
+/* Wrapper cho toàn bộ gradient background trên mobile */
+.sliderWrapper {
+	position: relative;
+	width: 100vw;
+	left: 50%;
+	right: 50%;
+	margin-left: -50vw;
+	margin-right: -50vw;
+}
+
+/* Slider chính */
+.slider {
+	position: relative;
+	width: 100%;
+	height: 140px;
+	overflow: hidden;
+	border-radius: var(--radius-large);
+	box-shadow: var(--shadow-medium);
+	background: var(--bg-tertiary);
+}
+
+/* Wrapper cho slides */
+.slideWrapper {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	transition: transform 0.5s ease-in-out;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	touch-action: none;
+}
+
+/* Từng slide */
+.slide {
+	min-width: 100%;
+	height: 100%;
+	position: relative;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.slide:hover {
+	transform: scale(1.02);
+}
+
+.slide.active {
+	z-index: 2;
+}
+
+/* Ảnh trong slide */
+.slideImage {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
+	will-change: opacity;
+	backface-visibility: hidden;
+	transform: translateZ(0);
+}
+
+.slideImage.imageLoaded {
+	opacity: 1;
+}
+
+/* Overlay với thông tin */
+.slideOverlay {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+	color: white;
+	padding: 20px 15px 15px;
+	text-align: center;
+}
+
+.slideTitle {
+	margin: 0 0 8px 0;
+	font-size: 18px;
+	font-weight: 600;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.slideDescription {
+	margin: 0;
+	font-size: 14px;
+	opacity: 0.9;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+	line-height: 1.4;
+}
+
+/* Modern Dots Indicator - Mobile First */
+.dotsContainer {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: var(--spacing-md);
+	gap: var(--spacing-xs);
+	padding: var(--spacing-xs) 0;
+}
+
+.dot {
+	width: 6px;
+	height: 6px;
+	border-radius: var(--radius-full);
+	background: var(--border-color);
+	border: none;
+	cursor: pointer;
+	transition: all var(--transition-medium);
+	padding: 0;
+	position: relative;
+	opacity: 0.6;
+}
+
+.dot:hover {
+	background: var(--text-secondary);
+	transform: scale(1.2);
+	opacity: 0.8;
+}
+
+.dot.activeDot {
+	background: var(--primary-color);
+	transform: scale(1.4);
+	opacity: 1;
+	box-shadow: 0 0 0 2px rgba(238, 77, 45, 0.2);
+}
+
+/* Loading */
+.loadingContainer {
+	width: 100%;
+	height: 200px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #f8f9fa;
+	border-radius: 12px;
+}
+
+.loading {
+	color: #666;
+	font-size: 16px;
+}
+
+/* Image skeleton loading */
+.slideImage:not(.imageLoaded) {
+	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+	background-size: 200% 100%;
+	animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Responsive cho tablet */
+@media (min-width: 768px) {
+	.slider {
+		height: 250px;
+	}
+
+	.slideTitle {
+		font-size: var(--font-size-2xl);
+	}
+
+	.slideDescription {
+		font-size: var(--font-size-lg);
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+	}
+
+	.dotsContainer {
+		margin-top: var(--spacing-lg);
+		gap: var(--spacing-sm);
+	}
+}
+
+/* Responsive cho desktop */
+@media (min-width: 1024px) {
+	.slider {
+		height: 300px;
+	}
+
+	.slideTitle {
+		font-size: var(--font-size-3xl);
+	}
+
+	.slideDescription {
+		font-size: var(--font-size-xl);
+	}
+
+	.dot {
+		width: 10px;
+		height: 10px;
+	}
+
+	.dot.activeDot {
+		transform: scale(1.3);
+	}
+
+	.dotsContainer {
+		margin-top: var(--spacing-xl);
+		gap: var(--spacing-md);
+	}
+}
+
+/* Ẩn slider trên desktop */
+@media (min-width: 1200px) {
+	.sliderContainer {
+		display: none;
+	}
+}
+
+/* Animation cho slide transition */
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateX(100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes slideOut {
+	from {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	to {
+		opacity: 0;
+		transform: translateX(-100%);
+	}
+}
+
+.slide {
+	animation: slideIn 0.5s ease-out;
+}
+
+.slide.active {
+	animation: none;
+}
+
+/* Dragging state */
+.slideWrapper:active {
+	cursor: grabbing !important;
+}
+
+.slideWrapper.dragging {
+	transition: none;
+	cursor: grabbing;
+}
+
+/* Hover effects */
+.slide:hover .slideOverlay {
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.slide:hover .slideTitle {
+	transform: translateY(-2px);
+	transition: transform 0.3s ease;
+}
+
+/* Focus states cho accessibility */
+.dot:focus {
+	outline: 2px solid #007bff;
+	outline-offset: 2px;
+}
+
+/* Touch friendly cho mobile */
+@media (max-width: 767px) {
+	.dot {
+		width: 4px;
+		height: 4px;
+		min-width: 4px;
+		min-height: 4px;
+	}
+
+	.dot.activeDot {
+		transform: scale(1.25);
+		box-shadow: 0 0 0 1px rgba(238, 77, 45, 0.3);
+	}
+
+	.dot:hover {
+		transform: scale(1.15);
+	}
+
+	.dotsContainer {
+		margin-top: var(--spacing-sm);
+		gap: var(--spacing-xs);
+		padding: var(--spacing-xs);
+	}
+
+	.slideWrapper {
+		touch-action: pan-x;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.slide {
+		touch-action: none;
+	}
+
+	.slideImage {
+		image-rendering: -webkit-optimize-contrast;
+		image-rendering: crisp-edges;
+	}
+
+	/* Wrapper gradient background cho mobile - đồng bộ với header */
+	.sliderWrapper {
+		background: linear-gradient(180deg,
+				rgba(98, 191, 131, 0.8) 0%,
+				/* Bắt đầu từ màu xanh lá của header */
+				rgba(98, 191, 131, 0.7) 5%,
+				rgba(98, 191, 131, 0.6) 10%,
+				rgba(98, 191, 131, 0.5) 15%,
+				rgba(98, 191, 131, 0.4) 20%,
+				rgba(98, 191, 131, 0.35) 25%,
+				rgba(98, 191, 131, 0.3) 30%,
+				rgba(98, 191, 131, 0.25) 35%,
+				rgba(98, 191, 131, 0.2) 40%,
+				rgba(98, 191, 131, 0.15) 45%,
+				rgba(98, 191, 131, 0.12) 50%,
+				rgba(98, 191, 131, 0.08) 60%,
+				rgba(98, 191, 131, 0.05) 70%,
+				rgba(98, 191, 131, 0.03) 80%,
+				rgba(98, 191, 131, 0.01) 90%,
+				transparent 100%);
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		/* Đảm bảo slider sát header */
+		align-items: center;
+	}
+
+	/* Container slider trong wrapper */
+	.sliderContainer {
+		position: relative;
+		/* width: 95%; */
+		/* max-width: 1200px; */
+		margin: 0 auto;
+	}
+
+	.sliderContainer::before {
+		content: '';
+		position: absolute;
+		top: -20px;
+		left: -15px;
+		right: -15px;
+		bottom: -20px;
+		pointer-events: none;
+		border-radius: var(--radius-large);
+		z-index: 1;
+	}
+
+	/* Đảm bảo slider hiển thị trên gradient background */
+	.slider {
+		position: relative;
+		z-index: 3;
+		margin: 0 auto;
+		max-width: 100%;
+	}
+
+	/* Dots container trong gradient */
+	.dotsContainer {
+		position: relative;
+		z-index: 4;
+		margin-top: var(--spacing-md);
+		padding: var(--spacing-sm) var(--spacing-md);
+
+		border-radius: var(--radius-large);
+		backdrop-filter: blur(15px);
+		-webkit-backdrop-filter: blur(15px);
+		margin: var(--spacing-md) auto var(--spacing-lg);
+		max-width: 200px;
+		transition: all 0.3s ease;
+	}
+
+	.dotsContainer:hover {
+		background: rgba(255, 255, 255, 0.9);
+		transform: translateY(-2px);
+		box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15),
+			0 0 0 1px rgba(255, 255, 255, 0.3);
+	}
+}
+
+/* Animation cho gradient background */
+@keyframes gradientShift {
+	0% {
+		background-position: 0% 50%;
+	}
+
+	50% {
+		background-position: 100% 50%;
+	}
+
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* Tối ưu performance */
+.sliderContainer {
+	will-change: transform;
+	contain: layout style paint;
+}
+
+/* Áp dụng animation cho gradient background trên mobile */
+@media (max-width: 767px) {
+	.sliderWrapper {
+		background-size: 120% 150%;
+		animation: gradientShift 15s ease infinite;
+		will-change: background-position;
+	}
+
+	.sliderContainer {
+		background-size: 180% 200%;
+		animation: gradientShift 20s ease infinite reverse;
+		will-change: background-position;
+	}
+
+	.sliderContainer::before {
+		background-size: 200% 300%;
+		animation: gradientShift 25s ease infinite;
+		will-change: background-position;
+	}
+
+	.sliderContainer::after {
+		background-size: 150% 250%;
+		animation: gradientShift 18s ease infinite reverse;
+		will-change: background-position;
+	}
+}
+
+/* Responsive adjustments cho gradient */
+@media (max-width: 480px) {
+	.sliderContainer {
+		width: 92%;
+		padding: 10px 0px 0px;
+		border-radius: var(--radius-medium);
+	}
+
+	.sliderContainer::before {
+		top: -15px;
+		left: -8px;
+		right: -8px;
+		bottom: -15px;
+		border-radius: var(--radius-medium);
+	}
+
+	.sliderContainer::after {
+		top: -8px;
+		left: -6px;
+		right: -6px;
+		bottom: -8px;
+		border-radius: var(--radius-medium);
+	}
+
+	.slider {
+		height: 120px;
+		border-radius: var(--radius-medium);
+	}
+
+	.dotsContainer {
+		padding: var(--spacing-xs) var(--spacing-sm);
+		margin: var(--spacing-sm) auto var(--spacing-md);
+		max-width: 160px;
+	}
+}

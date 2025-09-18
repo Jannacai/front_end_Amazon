@@ -1,0 +1,2065 @@
+/* Modern Cart Modal Styles - Mobile First Design */
+
+/* Base Container */
+.orderConfirmationContainer {
+	max-width: 100%;
+	margin: 0 auto;
+	background: var(--bg-secondary);
+	min-height: 100vh;
+	padding-bottom: 100px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--text-primary);
+}
+
+/* Modern Header Section */
+.orderHeader {
+	background: var(--bg-primary);
+	padding: 12px 16px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	border-bottom: 1px solid var(--border-light);
+	position: sticky;
+	top: 0;
+	z-index: var(--z-modal);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	background: rgba(255, 255, 255, 0.95);
+}
+
+.backButton {
+	background: none;
+	border: none;
+	color: var(--primary-color);
+	font-size: 18px;
+	cursor: pointer;
+	padding: 8px;
+	border-radius: 50%;
+	transition: all var(--transition-fast);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+}
+
+.backButton:hover {
+	background-color: rgba(238, 77, 45, 0.1);
+	transform: scale(1.1);
+}
+
+.backButton:active {
+	transform: scale(0.95);
+}
+
+.pageTitle {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--primary-color);
+	flex: 1;
+	text-align: center;
+	letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+	.orderHeader {
+		padding: 16px 20px;
+		gap: 16px;
+	}
+
+	.backButton {
+		font-size: 20px;
+		width: 40px;
+		height: 40px;
+	}
+
+	.pageTitle {
+		font-size: 18px;
+	}
+}
+
+/* Modern Delivery Address Section */
+.deliveryAddressSection {
+	background: var(--bg-primary);
+	margin: 12px 16px;
+	padding: 12px;
+	border-radius: var(--radius-large);
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	box-shadow: var(--shadow-light);
+	border: 1px solid var(--border-light);
+	transition: all var(--transition-medium);
+}
+
+.deliveryAddressSection:hover {
+	box-shadow: var(--shadow-medium);
+	border-color: var(--info-color);
+}
+
+@media (min-width: 768px) {
+	.deliveryAddressSection {
+		margin: 16px 20px;
+		padding: 16px;
+		gap: 12px;
+	}
+}
+
+.addressIcon {
+	width: 20px;
+	height: 20px;
+	color: var(--info-color);
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.addressIcon i {
+	font-size: 16px;
+}
+
+.addressContent {
+	flex: 1;
+	min-width: 0;
+}
+
+.addressText {
+	font-size: 13px;
+	color: var(--text-primary);
+	line-height: 1.4;
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+.contactInfo {
+	font-size: 12px;
+	color: var(--text-secondary);
+	font-weight: 500;
+}
+
+.editAddressBtn {
+	background: none;
+	border: none;
+	color: var(--info-color);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 6px 8px;
+	border-radius: var(--radius-small);
+	transition: all var(--transition-fast);
+	white-space: nowrap;
+}
+
+.editAddressBtn:hover {
+	background-color: rgba(24, 144, 255, 0.1);
+	transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+	.addressIcon {
+		width: 24px;
+		height: 24px;
+	}
+
+	.addressIcon i {
+		font-size: 20px;
+	}
+
+	.addressText {
+		font-size: 14px;
+	}
+
+	.contactInfo {
+		font-size: 14px;
+	}
+
+	.editAddressBtn {
+		font-size: 14px;
+	}
+}
+
+/* Delivery Time Section */
+.deliveryTimeSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.timeHeader {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.timeIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.timeIcon i {
+	font-size: 20px;
+}
+
+.timeContent {
+	flex: 1;
+}
+
+.timeTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 4px;
+}
+
+.changeTimeBtn {
+	background: none;
+	border: none;
+	color: #3498db;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	padding: 4px 8px;
+	border-radius: 4px;
+	transition: background-color 0.2s;
+}
+
+.changeTimeBtn:hover {
+	background-color: #f8f9fa;
+}
+
+/* Delivery Options */
+.deliveryOptions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.deliveryOption {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px;
+	border: 2px solid #e9ecef;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.deliveryOption:hover {
+	border-color: #dee2e6;
+	background-color: #f8f9fa;
+}
+
+.deliveryOption.selectedOption {
+	border-color: #e74c3c;
+	background-color: #fdf2f2;
+}
+
+.optionInfo {
+	flex: 1;
+}
+
+.optionTitle {
+	font-size: 14px;
+	font-weight: 500;
+	color: #333;
+	margin-bottom: 2px;
+}
+
+.optionNote {
+	font-size: 12px;
+	color: #666;
+}
+
+.optionPrice {
+	font-size: 14px;
+	font-weight: 600;
+	color: #e74c3c;
+}
+
+/* Restaurant Section */
+.restaurantSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.restaurantIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.restaurantIcon i {
+	font-size: 20px;
+}
+
+.restaurantName {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+}
+
+/* Order Items Section */
+.orderItemsSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.orderItem {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.orderItem:last-child {
+	border-bottom: none;
+}
+
+.itemImage {
+	width: 80px;
+	height: 80px;
+	border-radius: 8px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.itemImage img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.itemDetails {
+	flex: 1;
+	min-width: 0;
+}
+
+.itemName {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 4px;
+}
+
+.itemDescription {
+	font-size: 14px;
+	color: #666;
+	margin-bottom: 8px;
+}
+
+.flashSaleTag {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: #ffd700;
+	color: #333;
+	padding: 4px 8px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.flashSaleTag i {
+	font-size: 10px;
+}
+
+.itemPrice {
+	font-size: 18px;
+	font-weight: 700;
+	color: #e74c3c;
+	margin-bottom: 4px;
+}
+
+.originalPrice {
+	font-size: 14px;
+	color: #999;
+	text-decoration: line-through;
+}
+
+.itemQuantity {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+.itemQuantity button {
+	background: white;
+	border: 1px solid #ddd;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s;
+}
+
+.itemQuantity button:hover:not(:disabled) {
+	background: #f3f4f6;
+	border-color: #9ca3af;
+}
+
+.itemQuantity button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.itemQuantity span {
+	font-weight: 600;
+	min-width: 30px;
+	text-align: center;
+}
+
+/* Suggested Items Section */
+.suggestedItemsSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.suggestedTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 16px;
+}
+
+.suggestedItems {
+	display: flex;
+	gap: 12px;
+	overflow-x: auto;
+	padding-bottom: 8px;
+}
+
+.suggestedItem {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	min-width: 120px;
+	flex-shrink: 0;
+}
+
+.suggestedImage {
+	width: 80px;
+	height: 80px;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.suggestedImage img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.suggestedInfo {
+	text-align: center;
+}
+
+.suggestedName {
+	font-size: 12px;
+	color: #333;
+	margin-bottom: 4px;
+	line-height: 1.3;
+}
+
+.suggestedPrice {
+	font-size: 12px;
+	font-weight: 600;
+	color: #e74c3c;
+}
+
+.addItemBtn {
+	background: #e74c3c;
+	color: white;
+	border: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.2s;
+}
+
+.addItemBtn:hover {
+	background: #c0392b;
+}
+
+/* Payment Details Section */
+.paymentDetailsSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.paymentTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 16px;
+}
+
+.paymentBreakdown {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.paymentRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 14px;
+	color: #666;
+}
+
+.paymentTotal {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 18px;
+	font-weight: 700;
+	color: #e74c3c;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f0;
+}
+
+.taxNote {
+	font-size: 12px;
+	color: #999;
+	text-align: center;
+	font-style: italic;
+}
+
+/* Discount Text */
+.discountText {
+	color: #e74c3c;
+	font-weight: 600;
+}
+
+/* Voucher Section */
+.voucherSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.voucherIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.voucherIcon i {
+	font-size: 20px;
+}
+
+.voucherContent {
+	flex: 1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.voucherTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+}
+
+.selectVoucherBtn {
+	background: none;
+	border: none;
+	color: #666;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	padding: 4px 8px;
+	border-radius: 4px;
+	transition: background-color 0.2s;
+}
+
+.selectVoucherBtn:hover {
+	background-color: #f8f9fa;
+}
+
+/* Tip Section */
+.tipSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tipIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tipIcon i {
+	font-size: 20px;
+}
+
+.tipContent {
+	flex: 1;
+}
+
+.tipTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 12px;
+}
+
+.tipOptions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.tipOption {
+	padding: 8px 16px;
+	border: 2px solid #e9ecef;
+	border-radius: 20px;
+	cursor: pointer;
+	transition: all 0.2s;
+	font-size: 14px;
+	font-weight: 500;
+	color: #666;
+}
+
+.tipOption:hover {
+	border-color: #dee2e6;
+	background-color: #f8f9fa;
+}
+
+.tipOption.selectedTip {
+	border-color: #e74c3c;
+	background-color: #e74c3c;
+	color: white;
+}
+
+/* Shopee Xu Section */
+.shopeeXuSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shopeeXuIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.shopeeXuIcon i {
+	font-size: 20px;
+}
+
+.shopeeXuContent {
+	flex: 1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.shopeeXuTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+}
+
+.shopeeXuToggle {
+	display: flex;
+	align-items: center;
+}
+
+/* Door Delivery Section */
+.doorDeliverySection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.doorDeliveryIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.doorDeliveryIcon i {
+	font-size: 20px;
+}
+
+.doorDeliveryContent {
+	flex: 1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.doorDeliveryTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+}
+
+.doorDeliveryInfo {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.doorDeliveryFee {
+	font-size: 14px;
+	color: #666;
+}
+
+/* Utensils Section */
+.utensilsSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.utensilsIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.utensilsIcon i {
+	font-size: 20px;
+}
+
+.utensilsContent {
+	flex: 1;
+}
+
+.utensilsTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 8px;
+}
+
+.utensilsDescription {
+	font-size: 14px;
+	color: #666;
+	line-height: 1.4;
+	margin-bottom: 12px;
+}
+
+.utensilsToggle {
+	display: flex;
+	align-items: center;
+}
+
+/* Toggle Switch */
+.toggleSwitch {
+	appearance: none;
+	width: 48px;
+	height: 24px;
+	background: #ccc;
+	border-radius: 12px;
+	position: relative;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+.toggleSwitch:checked {
+	background: #e74c3c;
+}
+
+.toggleSwitch::before {
+	content: '';
+	position: absolute;
+	width: 20px;
+	height: 20px;
+	background: white;
+	border-radius: 50%;
+	top: 2px;
+	left: 2px;
+	transition: transform 0.3s;
+}
+
+.toggleSwitch:checked::before {
+	transform: translateX(24px);
+}
+
+/* Selected Tip Amount */
+.selectedTipAmount {
+	font-size: 14px;
+	color: #e74c3c;
+	font-weight: 600;
+	text-align: center;
+	margin-top: 8px;
+}
+
+/* Payment Methods Section */
+.paymentMethodsSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.paymentMethodsTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 16px;
+}
+
+.paymentMethodOptions {
+	display: flex;
+	gap: 12px;
+}
+
+.paymentMethodOption {
+	flex: 1;
+	padding: 12px;
+	border: 2px solid #e9ecef;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.2s;
+	position: relative;
+}
+
+.paymentMethodOption:hover {
+	border-color: #dee2e6;
+	background-color: #f8f9fa;
+}
+
+.paymentMethodOption.selectedPayment {
+	border-color: #e74c3c;
+	background-color: #fdf2f2;
+}
+
+.paymentMethodInfo {
+	text-align: center;
+}
+
+.paymentMethodLabel {
+	font-size: 14px;
+	font-weight: 500;
+	color: #333;
+	margin-bottom: 4px;
+}
+
+.paymentMethodCoins {
+	font-size: 12px;
+	color: #e74c3c;
+}
+
+.paymentCheckmark {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	width: 24px;
+	height: 24px;
+	background: #e74c3c;
+	color: white;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+}
+
+/* Note Section */
+.noteSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	min-height: 60px;
+}
+
+.noteIcon {
+	width: 24px;
+	height: 24px;
+	color: #e74c3c;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.noteIcon i {
+	font-size: 20px;
+}
+
+.noteContent {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.noteTitle {
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.noteToggleBtn {
+	background: none;
+	border: none;
+	color: #999;
+	font-size: 14px;
+	cursor: pointer;
+	padding: 0;
+	text-align: right;
+	transition: color 0.2s;
+	white-space: normal;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	text-align: left;
+}
+
+.noteToggleBtn:hover {
+	color: #666;
+}
+
+.noteInputContainer {
+	width: 100%;
+}
+
+.noteInput {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	font-size: 14px;
+	resize: vertical;
+	min-height: 80px;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	white-space: pre-wrap;
+}
+
+.noteInput:focus {
+	outline: none;
+	border-color: #e74c3c;
+	box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.noteInput::placeholder {
+	color: #999;
+	font-style: normal;
+}
+
+.noteActions {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.saveNoteBtn,
+.cancelNoteBtn {
+	padding: 8px 16px;
+	border: none;
+	border-radius: 6px;
+	font-size: 14px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.saveNoteBtn {
+	background: #e74c3c;
+	color: white;
+}
+
+.saveNoteBtn:hover {
+	background: #c0392b;
+}
+
+.cancelNoteBtn {
+	background: #6c757d;
+	color: white;
+}
+
+.cancelNoteBtn:hover {
+	background: #5a6268;
+}
+
+/* Terms Section */
+.termsSection {
+	background: white;
+	margin: 16px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.termsText {
+	font-size: 12px;
+	color: #666;
+	line-height: 1.5;
+	margin: 0;
+	text-align: center;
+}
+
+.termsLink {
+	color: #3498db;
+	text-decoration: none;
+}
+
+.termsLink:hover {
+	text-decoration: underline;
+}
+
+/* Modern Fixed Bottom Button */
+.fixedBottomButton {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background: var(--bg-primary);
+	padding: 12px 16px;
+	box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+	border-top: 1px solid var(--border-light);
+	z-index: 1000;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	background: rgba(255, 255, 255, 0.95);
+}
+
+.placeOrderBtn {
+	width: 100%;
+	background: linear-gradient(
+		135deg,
+		var(--primary-color),
+		var(--secondary-color)
+	);
+	color: white;
+	border: none;
+	padding: 14px 16px;
+	border-radius: var(--radius-large);
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all var(--transition-medium);
+	box-shadow: 0 2px 8px rgba(238, 77, 45, 0.3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	letter-spacing: 0.01em;
+	position: relative;
+	overflow: hidden;
+}
+
+.placeOrderBtn::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.2),
+		transparent
+	);
+	transition: left 0.5s;
+}
+
+.placeOrderBtn:hover:not(:disabled) {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(238, 77, 45, 0.4);
+	background: linear-gradient(
+		135deg,
+		var(--primary-hover),
+		var(--primary-color)
+	);
+}
+
+.placeOrderBtn:hover:not(:disabled)::before {
+	left: 100%;
+}
+
+.placeOrderBtn:active {
+	transform: translateY(0);
+}
+
+.placeOrderBtn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+	background: var(--bg-tertiary);
+	box-shadow: none;
+	color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+	.fixedBottomButton {
+		padding: 16px 20px;
+	}
+
+	.placeOrderBtn {
+		padding: 16px;
+		font-size: 18px;
+	}
+}
+
+/* Modern Modal Styles */
+.modalOverlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.6);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2000;
+	padding: 16px;
+	opacity: 0;
+	transition: opacity var(--transition-medium);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+}
+
+.modalOverlay.show {
+	opacity: 1;
+}
+
+.tipModal,
+.voucherModal,
+.noteModal {
+	background: var(--bg-primary);
+	border-radius: var(--radius-large);
+	width: 100%;
+	max-width: 420px;
+	max-height: 85vh;
+	overflow: hidden;
+	box-shadow: var(--shadow-heavy);
+	border: 1px solid var(--border-light);
+	transform: scale(0.9) translateY(20px);
+	transition: all var(--transition-medium);
+}
+
+.tipModal.show,
+.voucherModal.show,
+.noteModal.show {
+	transform: scale(1) translateY(0);
+}
+
+.modalHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e9ecef;
+	background: #f8f9fa;
+}
+
+.modalHeader h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #333;
+}
+
+.closeModalBtn,
+.backModalBtn {
+	background: none;
+	border: none;
+	color: #666;
+	font-size: 20px;
+	cursor: pointer;
+	padding: 8px;
+	border-radius: 50%;
+	transition: background-color 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+}
+
+.closeModalBtn:hover,
+.backModalBtn:hover {
+	background-color: #e9ecef;
+}
+
+.modalContent {
+	padding: 20px;
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.modalFooter {
+	padding: 16px 20px;
+	border-top: 1px solid #e9ecef;
+	background: #f8f9fa;
+}
+
+/* Tip Modal Specific */
+.tipInputContainer {
+	position: relative;
+	margin-bottom: 16px;
+}
+
+.tipInput {
+	width: 100%;
+	padding: 16px;
+	border: 2px solid #e9ecef;
+	border-radius: 8px;
+	font-size: 24px;
+	text-align: center;
+	outline: none;
+}
+
+.tipInput:focus {
+	border-color: #e74c3c;
+}
+
+.currencySymbol {
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #666;
+	font-size: 18px;
+}
+
+.tipGuideline {
+	text-align: center;
+	color: #666;
+	font-size: 14px;
+	margin-bottom: 24px;
+}
+
+/* Voucher Modal Specific */
+.voucherInputSection {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.voucherInput {
+	flex: 1;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	font-size: 14px;
+}
+
+.applyVoucherBtn {
+	padding: 12px 20px;
+	background: #6c757d;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	font-size: 14px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.voucherCategory {
+	margin-bottom: 24px;
+}
+
+.voucherCategory h4 {
+	margin: 0 0 8px 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #333;
+}
+
+.voucherNote {
+	margin: 0 0 16px 0;
+	font-size: 12px;
+	color: #666;
+}
+
+.voucherCard {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid #e9ecef;
+	border-radius: 8px;
+	margin-bottom: 12px;
+	cursor: pointer;
+	transition: all 0.2s;
+	position: relative;
+}
+
+.voucherCard:hover {
+	border-color: #dee2e6;
+	background-color: #f8f9fa;
+}
+
+.voucherCard.selectedVoucher {
+	border-color: #e74c3c;
+	background-color: #fdf2f2;
+}
+
+.voucherCard.unavailableVoucher {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.voucherIcon {
+	width: 48px;
+	height: 48px;
+	background: #00b894;
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 20px;
+	position: relative;
+}
+
+.freeLabel {
+	font-size: 10px;
+	font-weight: 600;
+	margin-top: 2px;
+}
+
+.voucherInfo {
+	flex: 1;
+	min-width: 0;
+}
+
+.voucherCode {
+	font-size: 14px;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 4px;
+	line-height: 1.3;
+}
+
+.voucherTag {
+	display: inline-block;
+	background: #ffeaa7;
+	color: #d63031;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 10px;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.voucherExpiry {
+	font-size: 12px;
+	color: #e74c3c;
+	margin-bottom: 4px;
+}
+
+.voucherTerms {
+	font-size: 12px;
+	color: #3498db;
+	text-decoration: none;
+}
+
+.voucherLimit {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	background: #e74c3c;
+	color: white;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 10px;
+	font-weight: 600;
+}
+
+.voucherRadio {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+}
+
+.voucherRadio input[type='radio'] {
+	width: 20px;
+	height: 20px;
+	accent-color: #e74c3c;
+}
+
+.voucherReason {
+	position: absolute;
+	bottom: 8px;
+	left: 16px;
+	right: 16px;
+	background: #fff3cd;
+	color: #856404;
+	padding: 8px;
+	border-radius: 4px;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Loading and Empty States */
+.loadingMessage {
+	text-align: center;
+	padding: 20px;
+	color: #666;
+}
+
+.loadingMessage i {
+	font-size: 20px;
+	margin-bottom: 8px;
+	color: #e74c3c;
+}
+
+.emptyVouchers {
+	text-align: center;
+	padding: 20px;
+	color: #999;
+	font-style: italic;
+}
+
+/* Selected Voucher Info */
+.selectedVoucherInfo {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.voucherCode {
+	font-size: 14px;
+	color: #e74c3c;
+	font-weight: 500;
+}
+
+.removeVoucherBtn {
+	background: none;
+	border: none;
+	color: #e74c3c;
+	cursor: pointer;
+	padding: 4px;
+	border-radius: 50%;
+	transition: background-color 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+}
+
+.removeVoucherBtn:hover {
+	background-color: #ffeaea;
+}
+
+.showMoreBtn {
+	width: 100%;
+	padding: 12px;
+	background: #333;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	font-size: 14px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.modalActionBtn {
+	width: 100%;
+	padding: 16px;
+	background: #6c757d;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.modalActionBtn.activeBtn {
+	background: #e74c3c;
+}
+
+.modalActionBtn:hover:not(:disabled) {
+	opacity: 0.9;
+}
+
+.modalActionBtn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.orderConfirmationContainer {
+		padding-bottom: 120px;
+	}
+
+	.deliveryAddressSection,
+	.deliveryTimeSection,
+	.restaurantSection,
+	.orderItemsSection,
+	.suggestedItemsSection,
+	.paymentDetailsSection,
+	.voucherSection,
+	.tipSection,
+	.shopeeXuSection,
+	.doorDeliverySection,
+	.utensilsSection,
+	.paymentMethodsSection,
+	.noteSection,
+	.termsSection {
+		margin: 12px 16px;
+		padding: 12px;
+		min-height: 50px;
+	}
+
+	.noteToggleBtn {
+		font-size: 13px;
+	}
+
+	.orderHeader {
+		padding: 12px 16px;
+	}
+
+	.pageTitle {
+		font-size: 16px;
+	}
+
+	.itemImage {
+		width: 60px;
+		height: 60px;
+	}
+
+	.itemName {
+		font-size: 14px;
+	}
+
+	.itemPrice {
+		font-size: 16px;
+	}
+
+	.suggestedItem {
+		min-width: 100px;
+	}
+
+	.suggestedImage {
+		width: 60px;
+		height: 60px;
+	}
+
+	.paymentMethodOptions {
+		flex-direction: column;
+	}
+
+	.fixedBottomButton {
+		padding: 12px 16px;
+	}
+
+	.placeOrderBtn {
+		padding: 14px;
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 480px) {
+	.deliveryAddressSection,
+	.deliveryTimeSection,
+	.restaurantSection,
+	.orderItemsSection,
+	.suggestedItemsSection,
+	.paymentDetailsSection,
+	.voucherSection,
+	.tipSection,
+	.shopeeXuSection,
+	.doorDeliverySection,
+	.utensilsSection,
+	.paymentMethodsSection,
+	.noteSection,
+	.termsSection {
+		margin: 8px 12px;
+		padding: 8px;
+		min-height: 45px;
+	}
+
+	.noteToggleBtn {
+		font-size: 12px;
+	}
+
+	.orderHeader {
+		padding: 8px 12px;
+	}
+
+	.pageTitle {
+		font-size: 14px;
+	}
+
+	.itemImage {
+		width: 50px;
+		height: 50px;
+	}
+
+	.itemName {
+		font-size: 13px;
+	}
+
+	.itemPrice {
+		font-size: 15px;
+	}
+
+	.suggestedItem {
+		min-width: 80px;
+	}
+
+	.suggestedImage {
+		width: 50px;
+		height: 50px;
+	}
+
+	.fixedBottomButton {
+		padding: 8px 12px;
+	}
+
+	.placeOrderBtn {
+		padding: 12px;
+		font-size: 14px;
+	}
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+	.orderConfirmationContainer {
+		background: #1a1a1a;
+	}
+
+	.orderHeader,
+	.deliveryAddressSection,
+	.deliveryTimeSection,
+	.restaurantSection,
+	.orderItemsSection,
+	.suggestedItemsSection,
+	.paymentDetailsSection,
+	.voucherSection,
+	.tipSection,
+	.shopeeXuSection,
+	.doorDeliverySection,
+	.utensilsSection,
+	.paymentMethodsSection,
+	.noteSection,
+	.termsSection {
+		background: #2d2d2d;
+		border-color: #404040;
+	}
+
+	.pageTitle,
+	.addressText,
+	.restaurantName,
+	.itemName,
+	.itemDescription,
+	.suggestedTitle,
+	.suggestedName,
+	.paymentTitle,
+	.tipTitle,
+	.paymentMethodsTitle,
+	.noteTitle {
+		color: #ffffff;
+	}
+
+	.contactInfo,
+	.optionNote,
+	.itemDescription,
+	.suggestedPrice,
+	.paymentRow,
+	.taxNote,
+	.voucherTitle,
+	.selectVoucherBtn,
+	.tipOption,
+	.paymentMethodLabel,
+	.termsText {
+		color: #b0b0b0;
+	}
+
+	.deliveryOption,
+	.tipOption,
+	.paymentMethodOption {
+		border-color: #404040;
+		background: #2d2d2d;
+	}
+
+	.deliveryOption:hover,
+	.tipOption:hover,
+	.paymentMethodOption:hover {
+		background: #404040;
+	}
+
+	.deliveryOption.selectedOption,
+	.tipOption.selectedTip,
+	.paymentMethodOption.selectedPayment {
+		background: #4a1c1c;
+		border-color: #e74c3c;
+	}
+
+	.noteInput {
+		background: #404040;
+		border-color: #555;
+		color: #ffffff;
+		word-wrap: break-word;
+		overflow-wrap: break-word;
+		white-space: pre-wrap;
+	}
+
+	.noteInput:focus {
+		border-color: #e74c3c;
+	}
+
+	.noteToggleBtn {
+		color: #b0b0b0;
+	}
+
+	.noteToggleBtn:hover {
+		color: #ffffff;
+	}
+
+	.noteContent,
+	.tipContent {
+		border-color: #404040;
+	}
+
+	.fixedBottomButton {
+		background: #2d2d2d;
+	}
+
+	.toggleSwitch {
+		background: #404040;
+	}
+
+	.toggleSwitch:checked {
+		background: #e74c3c;
+	}
+}
+
+/* Mobile Modal Styles - Modern slide up from bottom */
+@media (max-width: 768px) {
+	.modalOverlay {
+		align-items: flex-end;
+		padding: 0;
+		background: rgba(0, 0, 0, 0.6);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+	}
+
+	.tipModal {
+		width: 100vw;
+		height: 55vh;
+		max-width: none;
+		max-height: none;
+		border-radius: 20px 20px 0 0;
+		transform: translateY(100%);
+		transition: transform var(--transition-slow)
+			cubic-bezier(0.25, 0.46, 0.45, 0.94);
+		box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.3);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.voucherModal {
+		width: 100vw !important;
+		height: 85vh !important;
+		max-width: none !important;
+		max-height: none !important;
+		border-radius: 20px 20px 0 0;
+		transform: translateY(100%);
+		transition: transform var(--transition-slow)
+			cubic-bezier(0.25, 0.46, 0.45, 0.94);
+		box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.3);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.noteModal {
+		width: 100vw !important;
+		height: 60vh !important;
+		max-width: none !important;
+		max-height: none !important;
+		border-radius: 20px 20px 0 0;
+		transform: translateY(100%);
+		transition: transform var(--transition-slow)
+			cubic-bezier(0.25, 0.46, 0.45, 0.94);
+		box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.3);
+		position: relative;
+		overflow: hidden;
+		background: var(--bg-primary);
+	}
+
+	/* Modal hiển thị với hiệu ứng slide-up */
+	.tipModal.show,
+	.voucherModal.show,
+	.noteModal.show {
+		transform: translateY(0);
+	}
+
+	.modalHeader {
+		padding: 20px 24px 16px;
+		border-bottom: 1px solid #e9ecef;
+		background: white;
+		position: relative;
+	}
+
+	/* Thêm handle bar cho mobile */
+	.modalHeader::before {
+		content: '';
+		position: absolute;
+		top: 8px;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 40px;
+		height: 4px;
+		background: #ddd;
+		border-radius: 2px;
+	}
+
+	.modalHeader h3 {
+		font-size: 20px;
+		font-weight: 700;
+		color: #333;
+		text-align: center;
+		flex: 1;
+	}
+
+	.modalContent {
+		padding: 0 24px 24px;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch; /* Smooth scroll trên iOS */
+	}
+
+	/* Tip modal content height */
+	.tipModal .modalContent {
+		max-height: calc(50vh - 140px); /* Trừ đi header và footer */
+	}
+
+	/* Voucher modal content height */
+	.voucherModal .modalContent {
+		max-height: calc(90vh - 140px) !important; /* Trừ đi header và footer */
+	}
+
+	/* Note modal content height - 50vh */
+	.noteModal .modalContent {
+		max-height: calc(50vh - 140px) !important; /* Trừ đi header và footer */
+	}
+
+	.modalFooter {
+		padding: 20px 24px;
+		border-top: 1px solid #e9ecef;
+		background: white;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+	}
+
+	/* Cải thiện scrollbar cho mobile */
+	.modalContent::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	.modalContent::-webkit-scrollbar-track {
+		background: #f1f1f1;
+		border-radius: 2px;
+	}
+
+	.modalContent::-webkit-scrollbar-thumb {
+		background: #c1c1c1;
+		border-radius: 2px;
+	}
+
+	.modalContent::-webkit-scrollbar-thumb:hover {
+		background: #a8a8a8;
+	}
+
+	/* Tối ưu cho các thiết bị có notch */
+	@supports (padding-top: env(safe-area-inset-top)) {
+		.tipModal {
+			height: calc(50vh + env(safe-area-inset-bottom));
+		}
+
+		.voucherModal {
+			height: calc(90vh + env(safe-area-inset-bottom)) !important;
+		}
+
+		.noteModal {
+			height: calc(50vh + env(safe-area-inset-bottom)) !important;
+		}
+
+		.modalFooter {
+			padding-bottom: calc(20px + env(safe-area-inset-bottom));
+		}
+	}
+
+	/* Tối ưu cho landscape mode trên mobile */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.tipModal {
+			height: 80vh;
+		}
+
+		.voucherModal {
+			height: 95vh !important; /* Voucher modal cao hơn trong landscape */
+		}
+
+		.noteModal {
+			height: 60vh !important; /* Note modal vừa phải trong landscape */
+		}
+
+		.tipModal .modalContent {
+			max-height: calc(80vh - 140px);
+		}
+
+		.voucherModal .modalContent {
+			max-height: calc(95vh - 140px) !important;
+		}
+
+		.noteModal .modalContent {
+			max-height: calc(60vh - 140px) !important;
+		}
+	}
+}
+
+/* Tablet styles - Modern design */
+@media (min-width: 769px) and (max-width: 1024px) {
+	.modalOverlay {
+		align-items: center;
+		padding: 24px;
+	}
+
+	.tipModal,
+	.voucherModal,
+	.noteModal {
+		width: 100%;
+		max-width: 520px;
+		max-height: 80vh;
+		border-radius: var(--radius-large);
+		transform: scale(0.9) translateY(20px);
+		transition: all var(--transition-medium);
+	}
+
+	.tipModal.show,
+	.voucherModal.show,
+	.noteModal.show {
+		transform: scale(1) translateY(0);
+	}
+}
+
+/* Desktop enhancements */
+@media (min-width: 1024px) {
+	.orderConfirmationContainer {
+		max-width: 800px;
+		margin: 0 auto;
+		background: var(--bg-secondary);
+	}
+
+	.modalOverlay {
+		padding: 32px;
+	}
+
+	.tipModal,
+	.voucherModal,
+	.noteModal {
+		max-width: 560px;
+	}
+}
